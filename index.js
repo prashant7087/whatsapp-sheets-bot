@@ -4,14 +4,7 @@ const qrcode = require('qrcode-terminal');
 const http = require('http'); // <--- NEW: Required for Render
 
 // --- 1. FAKE SERVER TO KEEP BOT ALIVE ON RENDER ---
-const port = process.env.PORT || 3000;
-const server = http.createServer((req, res) => {
-    res.writeHead(200);
-    res.end('This is the WhatsApp Bot Server!');
-});
-server.listen(port, () => {
-    console.log(`Fake Server listening on port ${port}`);
-});
+
 // --------------------------------------------------
 
 // --- CONFIGURATION ---
@@ -30,7 +23,7 @@ const sheets = google.sheets({ version: 'v4', auth });
 const client = new Client({
     authStrategy: new LocalAuth(),
     puppeteer: {
-        headless: true, // MUST BE TRUE for Render
+        headless: false, // MUST BE TRUE for Render
         args: [
             '--no-sandbox',
             '--disable-setuid-sandbox',
