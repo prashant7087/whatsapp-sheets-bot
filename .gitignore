@@ -1,0 +1,4 @@
+node_modules/
+service_account.json
+.wwebjs_auth/
+.env
